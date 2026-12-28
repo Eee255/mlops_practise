@@ -1,53 +1,40 @@
+import logging
 from pathlib import Path
 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 ROOT_DIR = Path(__file__).resolve().parent
-PACKAGE_DIR = ROOT_DIR / "src" / "mlops_practise"
 
-PACKAGE_FOLDERS = [
-    "components",
-    "configuration",
-    "constants",
-    "entity",
-    "pipeline",
-    "utils",
+list_of_files = [
+    "src/mlops_practise/__init__.py",
+    "src/mlops_practise/components/__init__.py",
+    "src/mlops_practise/configuration/__init__.py",
+    "src/mlops_practise/constants/__init__.py",
+    "src/mlops_practise/entity/__init__.py",
+    "src/mlops_practise/pipeline/__init__.py",
+    "src/mlops_practise/utils/__init__.py",
+    "src/mlops_practise/logger.py",
+    "src/mlops_practise/exception.py",
+    "config/.gitkeep",
+    "notebooks/.gitkeep",
+    "scripts/.gitkeep",
+    "tests/.gitkeep",
+    "data/raw/.gitkeep",
+    "notebooks/01_data_understanding.ipynb",
+    "notes/step4.md",
 ]
 
-ROOT_FOLDERS = [
-    "config",
-    "notebooks",
-    "scripts",
-    "tests",
-]
+for filepath_str in list_of_files:
 
+    filepath = ROOT_DIR / filepath_str
 
-def create_project_structure():
+    filepath.parent.mkdir(parents=True, exist_ok=True)
 
-    # Create Python package directories
-    PACKAGE_DIR.mkdir(parents=True, exist_ok=True)
-    (PACKAGE_DIR / "__init__.py").touch(exist_ok=True)
-
-    for folder in PACKAGE_FOLDERS:
-        folder_path = PACKAGE_DIR / folder
-
-        folder_path.mkdir(parents=True, exist_ok=True)
-
-        init_file = folder_path / "__init__.py"
-        init_file.touch(exist_ok=True)
-
-        print(f"Package created: {folder_path}")
-
-    # Create non-package directories
-    for folder in ROOT_FOLDERS:
-        folder_path = ROOT_DIR / folder
-
-        folder_path.mkdir(parents=True, exist_ok=True)
-
-        gitkeep_file = folder_path / ".gitkeep"
-        gitkeep_file.touch(exist_ok=True)
-
-        print(f"Directory created: {folder_path}")
-
-
-if __name__ == "__main__":
-    create_project_structure()
+    if not filepath.exists():
+        filepath.touch()
+        logging.info(f"Created: {filepath}")
+    else:
+        logging.info(f"Already exists: {filepath}")
