@@ -1,0 +1,7 @@
+DATABASE_NAME = "scania"
+
+COLLECTION_NAME = "sensor_data"
+
+MONGODB_URL_KEY = "MONGODB_URL"
+
+TARGET_COLUMN = "class"

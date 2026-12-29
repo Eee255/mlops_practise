@@ -25,6 +25,11 @@ list_of_files = [
     "data/raw/.gitkeep",
     "notebooks/01_data_understanding.ipynb",
     "notes/step4.md",
+    ".env",
+    ".env.example",
+    "src/mlops_practise/configuration/mongodb_connection.py",
+    "scripts/upload_data.py",
+    "notes/step6.md",
 ]
 
 for filepath_str in list_of_files:

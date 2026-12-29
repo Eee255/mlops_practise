@@ -45,4 +45,4 @@ Later, we will use this formula for model evaluation and threshold optimisation.
 [ ] Update .gitignore
 [ ] Install runtime and development dependencies
 [ ] Create the data understanding notebook
-[x] Verify dataset dimensions and target distribution
+[x] Verify dataset dimensions and target distribution  
