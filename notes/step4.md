@@ -35,3 +35,14 @@ Our primary objective is not simply to achieve high accuracy. It is to minimise 
 \]
 
 Later, we will use this formula for model evaluation and threshold optimisation.
+
+
+[ ] Understand the business problem
+[ ] Understand false positive and false negative costs
+[ ] Download the original Scania APS dataset
+[ ] Update and execute template.py
+[ ] Place CSV files inside data/raw/
+[ ] Update .gitignore
+[ ] Install runtime and development dependencies
+[ ] Create the data understanding notebook
+[x] Verify dataset dimensions and target distribution
